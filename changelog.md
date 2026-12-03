@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 
 - [[#9433] Fix constraint validation on a union of type references](https://github.com/ballerina-platform/ballerina-library/issues/9433)
+- [[#9426] Fix the `NullPointerException` when validation fails in a program that does not import `ballerina/constraint`](https://github.com/ballerina-platform/ballerina-library/issues/9426)
 
 ## [1.7.2] - 2026-10-16
 

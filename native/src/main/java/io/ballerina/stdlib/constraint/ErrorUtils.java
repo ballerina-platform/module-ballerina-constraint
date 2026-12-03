@@ -18,9 +18,11 @@
 
 package io.ballerina.stdlib.constraint;
 
+import io.ballerina.runtime.api.Module;
 import io.ballerina.runtime.api.creators.ErrorCreator;
 import io.ballerina.runtime.api.utils.StringUtils;
 import io.ballerina.runtime.api.values.BError;
+import io.ballerina.runtime.api.values.BString;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -114,22 +116,28 @@ public final class ErrorUtils {
     }
 
     static BError createGenericError(String errMessage) {
-        return ErrorCreator.createError(ModuleUtils.getModule(), GENERIC_ERROR,
-                                        StringUtils.fromString(errMessage), null, null);
+        return newError(GENERIC_ERROR, errMessage, null);
     }
 
     static BError createError(String errMessage) {
-        return ErrorCreator.createError(ModuleUtils.getModule(), Constants.VALIDATION_ERROR,
-                                        StringUtils.fromString(errMessage), null, null);
+        return newError(Constants.VALIDATION_ERROR, errMessage, null);
     }
 
     static BError createError(String errMessage, BError err, String errorType) {
-        return ErrorCreator.createError(ModuleUtils.getModule(), errorType,
-                                        StringUtils.fromString(errMessage), err, null);
+        return newError(errorType, errMessage, err);
     }
 
     static BError createError(String errMessage, BError err) {
-        return ErrorCreator.createError(ModuleUtils.getModule(), Constants.VALIDATION_ERROR,
-                                        StringUtils.fromString(errMessage), err, null);
+        return newError(Constants.VALIDATION_ERROR, errMessage, err);
+    }
+
+    private static BError newError(String errorType, String errMessage, BError cause) {
+        Module module = ModuleUtils.getModule();
+        BString message = StringUtils.fromString(errMessage);
+        // The module is not initialized when a library calls the native API without importing ballerina/constraint.
+        if (module == null) {
+            return cause == null ? ErrorCreator.createError(message) : ErrorCreator.createError(message, cause);
+        }
+        return ErrorCreator.createError(module, errorType, message, cause, null);
     }
 }

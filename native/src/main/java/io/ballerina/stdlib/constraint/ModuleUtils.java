@@ -26,7 +26,7 @@ import io.ballerina.runtime.api.Module;
  */
 public class ModuleUtils {
 
-    private static Module constraintModule;
+    private static volatile Module constraintModule;
 
     private ModuleUtils() {}
 
